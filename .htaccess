@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# --- Защита от прямого открытия системных файлов ---
+<FilesMatch "^\.(htaccess|htpasswd|env|git)">
+    Require all denied
+</FilesMatch>
+
+# ============================================================
+# ПУБЛИЧНЫЕ ПРОФИЛИ И ДЕТАЛЬНЫЕ СТРАНИЦЫ РЕЛИЗОВ
+# ============================================================
+
+# /u/SLUG/r/123  →  u.php?slug=SLUG&release=123  (детальная страница релиза)
+RewriteRule ^u/([A-Za-z0-9а-яёА-ЯЁ_-]+)/r/(\d+)/?$ /u.php?slug=$1&release=$2 [L,QSA]
+
+# /u/SLUG  →  u.php?slug=SLUG  (профиль артиста)
+RewriteRule ^u/([A-Za-z0-9а-яёА-ЯЁ_-]+)/?$ /u.php?slug=$1 [L,QSA]
+
